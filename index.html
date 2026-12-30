@@ -1,1101 +1,190 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+﻿<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="送给李晗黎的32岁生日祝福 💕">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
-  <title>晗黎宝贝的32岁生日 💕</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Noto Sans SC', 'Arial', sans-serif;
-      overflow-x: hidden;
-      background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd4e5 50%, #ffc7df 75%, #ffb6d9 100%);
-      min-height: 100vh;
-      position: relative;
-    }
-
-    /* 可爱的漂浮泡泡背景 */
-    .bubble {
-      position: fixed;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 182, 217, 0.3));
-      animation: float linear infinite;
-      pointer-events: none;
-      box-shadow: 
-        inset 0 0 20px rgba(255, 255, 255, 0.5),
-        0 5px 15px rgba(255, 182, 217, 0.3);
-    }
-
-    @keyframes float {
-      0% {
-        transform: translateY(100vh) scale(0);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-100px) scale(1);
-        opacity: 0;
-      }
-    }
-
-    /* 烟花容器 */
-    .fireworks-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* 主容器 */
-    .container {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    /* 顶部装饰 */
-    .top-decoration {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background: linear-gradient(180deg, rgba(255, 182, 217, 0.6) 0%, transparent 100%);
-      z-index: 0;
-    }
-
-    /* 主标题区域 */
-    .intro {
-      text-align: center;
-      animation: bounceIn 1s ease-out;
-      margin-bottom: 40px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 240, 250, 0.9) 100%);
-      padding: 50px 40px;
-      border-radius: 40px;
-      box-shadow: 
-        0 20px 60px rgba(255, 105, 180, 0.3),
-        inset 0 -5px 20px rgba(255, 182, 217, 0.2);
-      border: 3px solid rgba(255, 182, 217, 0.5);
-      max-width: 800px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .intro::before {
-      content: '🎀';
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 3rem;
-      animation: swing 2s ease-in-out infinite;
-    }
-
-    @keyframes swing {
-      0%, 100% { transform: translateX(-50%) rotate(-10deg); }
-      50% { transform: translateX(-50%) rotate(10deg); }
-    }
-
-    .intro .cute-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
-      color: white;
-      padding: 8px 20px;
-      border-radius: 30px;
-      font-size: 0.9rem;
-      margin-bottom: 15px;
-      box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    .intro .name-title {
-      font-size: 4rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #ff69b4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 15px;
-      text-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
-      animation: rainbow 3s ease-in-out infinite;
-      letter-spacing: 0.1em;
-    }
-
-    @keyframes rainbow {
-      0%, 100% { filter: hue-rotate(0deg); }
-      50% { filter: hue-rotate(20deg); }
-    }
-
-    .intro h1 {
-      font-size: 1.8rem;
-      color: #ff69b4;
-      margin-bottom: 20px;
-      font-weight: 500;
-    }
-
-    .intro .age-container {
-      position: relative;
-      display: inline-block;
-      margin: 20px 0;
-    }
-
-    .intro .age {
-      font-size: 5rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #ff69b4 0%, #ffd700 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      position: relative;
-      display: inline-block;
-      animation: bounce 2s ease-in-out infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
-
-    .intro .age::before,
-    .intro .age::after {
-      content: '🎂';
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 2.5rem;
-      animation: rotate 3s linear infinite;
-    }
-
-    .intro .age::before { left: -80px; }
-    .intro .age::after { right: -80px; animation-direction: reverse; }
-
-    @keyframes rotate {
-      from { transform: translateY(-50%) rotate(0deg); }
-      to { transform: translateY(-50%) rotate(360deg); }
-    }
-
-    .intro .subtitle {
-      color: #ff69b4;
-      font-size: 1.2rem;
-      font-weight: 400;
-      margin-top: 10px;
-    }
-
-    /* 可爱卡片 */
-    .card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 250, 0.95) 100%);
-      border-radius: 35px;
-      padding: 50px 45px;
-      max-width: 700px;
-      margin: 30px auto;
-      box-shadow: 
-        0 20px 60px rgba(255, 105, 180, 0.3),
-        inset 0 -5px 20px rgba(255, 182, 217, 0.1);
-      border: 3px solid rgba(255, 182, 217, 0.4);
-      animation: slideInUp 0.8s ease-out both;
-      position: relative;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      top: -15px;
-      right: 30px;
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, #ff69b4, #ff1493);
-      border-radius: 50%;
-      box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .card::after {
-      content: '💕';
-      position: absolute;
-      top: -15px;
-      right: 38px;
-      font-size: 2rem;
-      animation: heartbeat 1.5s ease-in-out infinite;
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
-
-    .card h2 {
-      color: #ff69b4;
-      font-size: 2.3rem;
-      font-weight: 600;
-      margin-bottom: 30px;
-      text-align: center;
-    }
-
-    .card p {
-      color: #666;
-      font-size: 1.2rem;
-      line-height: 2;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .card p.highlight {
-      font-weight: 600;
-      color: #ff1493;
-      font-size: 1.4rem;
-      margin-top: 30px;
-      background: linear-gradient(135deg, rgba(255, 105, 180, 0.1), rgba(255, 182, 217, 0.2));
-      padding: 20px;
-      border-radius: 20px;
-      border-left: 5px solid #ff69b4;
-    }
-
-    /* 可爱按钮 */
-    .button-group {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      margin-top: 40px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 18px 40px;
-      font-size: 1.15rem;
-      border: none;
-      border-radius: 50px;
-      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
-      color: white;
-      cursor: pointer;
-      box-shadow: 
-        0 10px 30px rgba(255, 105, 180, 0.4),
-        inset 0 -3px 10px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      font-weight: 600;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.3);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
-    }
-
-    .btn:hover::before {
-      width: 400px;
-      height: 400px;
-    }
-
-    .btn:hover {
-      transform: translateY(-5px) scale(1.05);
-      box-shadow: 
-        0 15px 40px rgba(255, 105, 180, 0.5),
-        inset 0 -3px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .btn:active {
-      transform: translateY(-2px) scale(1.02);
-    }
-
-    .btn span {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* 照片墙 */
-    .photo-wall {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 20px;
-      margin: 35px 0;
-    }
-
-    .photo-item {
-      position: relative;
-      width: 100%;
-      padding-bottom: 100%;
-      background: linear-gradient(135deg, #ffd4e5 0%, #ffb6d9 100%);
-      border-radius: 25px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
-      cursor: pointer;
-      transition: all 0.4s ease;
-      border: 3px solid rgba(255, 255, 255, 0.8);
-    }
-
-    .photo-item img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    .photo-item:hover {
-      transform: scale(1.08) rotate(3deg);
-      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
-    }
-
-    .photo-item:hover img {
-      transform: scale(1.1);
-    }
-
-    .photo-item::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, rgba(255, 105, 180, 0.05) 0%, rgba(255, 182, 217, 0.05) 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: translate(-50%, -50%) rotate(-5deg); }
-      50% { transform: translate(-50%, -50%) rotate(5deg); }
-    }
-
-    /* 时间线 - 可爱版 */
-    .timeline {
-      max-width: 800px;
-      margin: 60px auto;
-      padding: 20px;
-    }
-
-    .timeline-item {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 250, 0.95) 100%);
-      padding: 35px;
-      border-radius: 30px;
-      margin-bottom: 25px;
-      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
-      border: 3px solid rgba(255, 182, 217, 0.4);
-      animation: popIn 0.6s ease-out both;
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .timeline-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.35);
-    }
-
-    .timeline-item::before {
-      content: attr(data-emoji);
-      position: absolute;
-      top: -20px;
-      left: 30px;
-      font-size: 2.5rem;
-      background: white;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
-      border: 3px solid #ff69b4;
-    }
-
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: scale(0.8) translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    .timeline-item h3 {
-      color: #ff1493;
-      font-size: 1.6rem;
-      font-weight: 600;
-      margin-bottom: 15px;
-      margin-left: 20px;
-    }
-
-    .timeline-item p {
-      color: #666;
-      font-size: 1.15rem;
-      line-height: 1.8;
-      margin-left: 20px;
-    }
-
-    /* 音乐播放器 */
-    .music-player {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
-      padding: 18px;
-      border-radius: 50%;
-      box-shadow: 
-        0 10px 30px rgba(255, 105, 180, 0.5),
-        inset 0 -3px 10px rgba(0, 0, 0, 0.1);
-      cursor: pointer;
-      z-index: 1000;
-      transition: all 0.3s ease;
-      width: 70px;
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .music-player:hover {
-      transform: scale(1.15);
-      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
-    }
-
-    .music-player span {
-      font-size: 2rem;
-      display: inline-block;
-    }
-
-    .music-player.playing span {
-      animation: spin 2s linear infinite;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* 照片灯箱 */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 10, 25, 0.88);
-      z-index: 3000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 24px;
-      cursor: zoom-out;
-    }
-
-    .lightbox.show {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: min(92vw, 900px);
-      max-height: 76vh;
-      border-radius: 20px;
-      border: 4px solid rgba(255, 182, 217, 0.9);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-      object-fit: contain;
-    }
-
-    .lightbox p {
-      color: #ffe4f0;
-      font-size: 1.1rem;
-      line-height: 1.8;
-      margin-top: 18px;
-      text-align: center;
-      white-space: pre-line;
-    }
-
-    /* 弹出祝福 */
-    .blessing-popup {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      background: linear-gradient(135deg, #fff0f6 0%, #ffe4f0 100%);
-      padding: 50px 45px;
-      border-radius: 40px;
-      box-shadow: 0 30px 80px rgba(255, 105, 180, 0.5);
-      border: 4px solid #ff69b4;
-      z-index: 2000;
-      text-align: center;
-      max-width: 90%;
-      max-height: 90vh;
-      overflow-y: auto;
-      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .blessing-popup.show {
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .blessing-popup::before {
-      content: '🎉';
-      position: absolute;
-      top: -30px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 4rem;
-      animation: bounce 1.5s ease-in-out infinite;
-    }
-
-    .blessing-popup h2 {
-      color: #ff1493;
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 25px;
-      margin-top: 20px;
-    }
-
-    .blessing-popup .receiver-name {
-      font-size: 3.5rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #ff69b4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 35px;
-      animation: rainbow 3s ease-in-out infinite;
-    }
-
-    .blessing-popup p {
-      color: #666;
-      font-size: 1.3rem;
-      line-height: 2;
-      margin-bottom: 25px;
-    }
-
-    .blessing-popup .signature {
-      margin-top: 40px;
-      font-size: 1.5rem;
-      color: #ff69b4;
-      font-weight: 600;
-    }
-
-    .overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 1999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .overlay.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    <title>黎黎520</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style type="text/css">
+        @font-face {
+            font-family: digit;
+            src: url('digital-7_mono.ttf') format("truetype");
+        }
+    </style>
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <link href="css/default.css" type="text/css" rel="stylesheet">
+    <script type="text/javascript" src="js/jquery.js"></script>
+    <script type="text/javascript" src="js/garden.js"></script>
+    <script type="text/javascript" src="js/functions.js"></script>
+    <script type="text/javascript" src="js/jq.snow.js"></script>
+    <style>
+    .music{
+        position: fixed;
+        right: 4%;
+        top: 2%;
+        width: 120px;
+        height: 120px;
+        z-index: 999999;
+        opacity:0.5
+    }
+    .musicRotate{
+        animation-name:musicrotate;
+        animation-duration: 4s; /*动画时间*/
+        animation-timing-function:linear;
+        -webkit-animation-timing-function:linear; /* Safari 和 Chrome */
+        animation-fill-mode: both; /*播放后的状态*/
+        animation-iteration-count: infinite; /*动作循环的次数：infinite 无限循环*/
+    }
+    @keyframes musicrotate{
+        0%{-webkit-transform:rotate(0deg);}
+        25%{-webkit-transform:rotate(90deg);}
+        50%{-webkit-transform:rotate(180deg);}
+        75%{-webkit-transform:rotate(270deg);}
+        100%{-webkit-transform:rotate(360deg);}
+    }
+    </style>
+</head> 
 
-    /* 爱心雨 */
-    .heart {
-      position: fixed;
-      font-size: 25px;
-      color: #ff69b4;
-      animation: fall linear infinite;
-      pointer-events: none;
-      z-index: 1;
-      text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
-    }
-
-    @keyframes fall {
-      0% {
-        transform: translateY(-100px) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(100vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* 整体动画 */
-    @keyframes bounceIn {
-      from {
-        opacity: 0;
-        transform: scale(0.3);
-      }
-      50% {
-        transform: scale(1.05);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes slideInUp {
-      from {
-        opacity: 0;
-        transform: translateY(50px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* 响应式 */
-    @media (max-width: 768px) {
-      .intro { padding: 40px 25px; }
-      .intro .name-title { font-size: 2.5rem; }
-      .intro h1 { font-size: 1.3rem; }
-      .intro .age { font-size: 3.5rem; }
-      .intro .age::before,
-      .intro .age::after { font-size: 2rem; left: -60px; right: -60px; }
-      .card { padding: 35px 25px; }
-      .card h2 { font-size: 1.8rem; }
-      .card p { font-size: 1.05rem; }
-      .btn { padding: 15px 30px; font-size: 1rem; }
-      .blessing-popup { padding: 40px 30px; }
-      .blessing-popup .receiver-name { font-size: 2.5rem; }
-      .timeline-item h3 { font-size: 1.3rem; }
-      .timeline-item p { font-size: 1rem; }
-    }
-  </style>
-</head>
 <body>
-  <!-- 烟花容器 -->
-  <canvas class="fireworks-container" id="fireworks"></canvas>
-
-  <!-- 顶部装饰 -->
-  <div class="top-decoration"></div>
-
-  <!-- 主容器 -->
-  <div class="container">
-    <!-- 主标题 -->
-    <div class="intro">
-      <div class="cute-badge">🌟 生日快乐 🌟</div>
-      <div class="name-title">李晗黎</div>
-      <h1>今天是你最特别的日子 💝</h1>
-      <div class="age-container">
-        <div class="age">32</div>
-      </div>
-      <div class="subtitle">愿你永远甜美可爱，笑靥如花 🌸</div>
-    </div>
-
-    <!-- 祝福卡片 -->
-    <div class="card" style="animation-delay: 0.2s">
-      <h2>亲爱的宝贝晗黎 💕</h2>
-      <p>
-        今天是你32岁的生日，我想对你说：<br>
-        你是我生命中最温柔的小太阳 ☀️
-      </p>
-      <p>
-        你的笑容像春天的花朵一样灿烂，<br>
-        你的温柔像夏日的微风一样舒适，<br>
-        你的陪伴让每一天都充满了幸福和快乐 🌈
-      </p>
-      <p>
-        感谢你一直以来的爱与包容，<br>
-        感谢你让我的世界变得五彩缤纷，<br>
-        有你在身边，每一天都是最美好的一天 💗
-      </p>
-      <p class="highlight">
-        🎂 愿你32岁的每一天都像今天一样甜蜜美好！<br>
-        我会永远陪在你身边，守护你的笑容 💖
-      </p>
-    </div>
-
-    <!-- 按钮组 -->
-    <div class="button-group">
-      <button class="btn" onclick="showBlessing()"><span>💌 打开惊喜</span></button>
-      <button class="btn" onclick="startFireworks()"><span>🎆 放烟花</span></button>
-      <button class="btn" onclick="createHearts()"><span>💖 爱心雨</span></button>
-    </div>
-
-    <!-- 时间线 -->
-    <div class="timeline">
-      <div class="timeline-item" data-emoji="🌸" style="animation-delay: 0.3s">
-        <h3>初见你的那天</h3>
-        <p>那是一个美好的日子，我遇见了你，你的笑容像阳光一样温暖了我的心 💕</p>
-      </div>
-      <div class="timeline-item" data-emoji="💗" style="animation-delay: 0.5s">
-        <h3>爱上你的每一刻</h3>
-        <p>每一次约会、每一次牵手、每一个拥抱，都让我更加确定，你就是我要守护一辈子的人 🌹</p>
-      </div>
-      <div class="timeline-item" data-emoji="🏠" style="animation-delay: 0.7s">
-        <h3>我们的小窝</h3>
-        <p>和你一起建立的温馨小家，是我最喜欢的地方。有你在，哪里都是天堂 🏡</p>
-      </div>
-      <div class="timeline-item" data-emoji="🎂" style="animation-delay: 0.9s">
-        <h3>今天的你最闪耀</h3>
-        <p>32岁的你，依然是我心中最美、最可爱、最善良的女孩。生日快乐，我的宝贝！🎉</p>
-      </div>
-    </div>
-
-    <!-- 照片墙 -->
-    <div class="card" style="animation-delay: 0.4s">
-      <h2>我们的甜蜜回忆 📸</h2>
-      <div class="photo-wall">
-        <div class="photo-item">
-          <img src="images/1.jpg" alt="温馨的全家福" loading="lazy">
-        </div>
-        <div class="photo-item">
-          <img src="images/2.jpg" alt="樱花雨中的美好时光" loading="lazy">
-        </div>
-        <div class="photo-item">
-          <img src="images/3.jpg" alt="公园里的快乐时光" loading="lazy">
-        </div>
-        <div class="photo-item">
-          <img src="images/4.jpg" alt="动物园的幸福瞬间" loading="lazy">
-        </div>
-      </div>
-      <p style="color: #ff69b4; font-size: 1rem; margin-top: 25px;">
-        💝 这里可以放上我们最美好的照片哦~
-      </p>
-    </div>
-  </div>
-
-  <!-- 音乐播放器 -->
-  <div class="music-player" onclick="toggleMusic()">
-    <span>🎵</span>
-  </div>
-
-  <!-- 照片灯箱 -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" alt="照片预览">
-    <p id="lightbox-caption"></p>
-  </div>
-
-  <!-- 弹出祝福 -->
-  <div class="overlay" onclick="hideBlessing()"></div>
-  <div class="blessing-popup">
-    <h2>给最爱的</h2>
-    <div class="receiver-name">李晗黎</div>
-    <p>
-      💝 亲爱的宝贝：
-    </p>
-    <p>
-      今天是你32岁的生日，我准备了这个小小的惊喜送给你。<br>
-      希望能让你开心，让你感受到我满满的爱意。
-    </p>
-    <p>
-      愿你在新的一岁里：<br>
-      🌸 每天都像花儿一样美丽绽放<br>
-      💖 每时每刻都被爱包围<br>
-      🌈 每个愿望都能实现<br>
-      ☀️ 每一天都充满阳光和快乐
-    </p>
-    <p>
-      我会一直陪在你身边，<br>
-      做你最温暖的依靠，<br>
-      陪你笑、陪你闹、陪你变老 💕
-    </p>
-    <p style="font-weight: 600; color: #ff1493; font-size: 1.5rem; margin-top: 30px;">
-      💗 我爱你，晗黎宝贝！💗<br>
-      生日快乐！🎂🎉
-    </p>
-    <div class="signature">—— 永远爱你的人 💖</div>
-    <button class="btn" onclick="hideBlessing()" style="margin-top: 30px;">
-      <span>好开心！💕</span>
-    </button>
-  </div>
-
-  <script>
-    // 创建漂浮泡泡
-    function createBubbles() {
-      for (let i = 0; i < 20; i++) {
-        setTimeout(() => {
-          const bubble = document.createElement('div');
-          bubble.className = 'bubble';
-          const size = Math.random() * 60 + 40;
-          bubble.style.width = size + 'px';
-          bubble.style.height = size + 'px';
-          bubble.style.left = Math.random() * 100 + '%';
-          bubble.style.animationDuration = (Math.random() * 3 + 4) + 's';
-          bubble.style.animationDelay = Math.random() * 2 + 's';
-          document.body.appendChild(bubble);
-          
-          setTimeout(() => bubble.remove(), 8000);
-        }, i * 300);
-      }
-    }
-
-    // 持续创建泡泡
-    setInterval(createBubbles, 6000);
-    createBubbles();
-
-    // 烟花效果
-    const canvas = document.getElementById('fireworks');
-    const ctx = canvas.getContext('2d');
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      canvas.style.width = window.innerWidth + 'px';
-      canvas.style.height = window.innerHeight + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resizeCanvas();
-
-    let fireworks = [];
-    let particles = [];
-
-    class Firework {
-      constructor(x, y) {
-        this.x = x;
-        this.y = window.innerHeight;
-        this.targetY = y;
-        this.speed = 5;
-        this.exploded = false;
-      }
-
-      update() {
-        if (!this.exploded) {
-          this.y -= this.speed;
-          if (this.y <= this.targetY) {
-            this.explode();
-          }
-        }
-      }
-
-      draw() {
-        if (!this.exploded) {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
-          ctx.fillStyle = '#ff69b4';
-          ctx.fill();
-        }
-      }
-
-      explode() {
-        this.exploded = true;
-        const colors = ['#ff69b4', '#ff1493', '#ffd700', '#ff6b9d', '#ffb6d9', '#ffc0cb'];
-        for (let i = 0; i < 60; i++) {
-          particles.push(new Particle(this.x, this.y, colors[Math.floor(Math.random() * colors.length)]));
-        }
-      }
-    }
-
-    class Particle {
-      constructor(x, y, color) {
-        this.x = x;
-        this.y = y;
-        this.color = color;
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 6 + 2;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
-        this.alpha = 1;
-        this.gravity = 0.1;
-      }
-
-      update() {
-        this.vx *= 0.98;
-        this.vy *= 0.98;
-        this.vy += this.gravity;
-        this.x += this.vx;
-        this.y += this.vy;
-        this.alpha -= 0.01;
-      }
-
-      draw() {
-        ctx.save();
-        ctx.globalAlpha = this.alpha;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    function animateFireworks() {
-      ctx.fillStyle = 'rgba(255, 238, 248, 0.1)';
-      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-
-      for (let i = fireworks.length - 1; i >= 0; i--) {
-        const fw = fireworks[i];
-        fw.update();
-        fw.draw();
-        if (fw.exploded) fireworks.splice(i, 1);
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.update();
-        p.draw();
-        if (p.alpha <= 0) particles.splice(i, 1);
-      }
-
-      requestAnimationFrame(animateFireworks);
-    }
-
-    animateFireworks();
-
-    // 自动放烟花
-    setInterval(() => {
-      if (Math.random() > 0.6) {
-        const x = Math.random() * window.innerWidth;
-        const y = Math.random() * window.innerHeight * 0.5;
-        fireworks.push(new Firework(x, y));
-      }
-    }, 2000);
-
-    // 手动放烟花
-    function startFireworks() {
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-          const x = Math.random() * window.innerWidth;
-          const y = Math.random() * window.innerHeight * 0.5;
-          fireworks.push(new Firework(x, y));
-        }, i * 200);
-      }
-    }
-
-    // 爱心雨
-    function createHearts() {
-      const symbols = ['💕', '💖', '💗', '💝', '💘', '💓', '💞', '🌸', '🌺', '🎀'];
-      for (let i = 0; i < 40; i++) {
-        setTimeout(() => {
-          const heart = document.createElement('div');
-          heart.className = 'heart';
-          heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-          heart.style.left = Math.random() * 100 + '%';
-          heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
-          heart.style.fontSize = (Math.random() * 15 + 20) + 'px';
-          document.body.appendChild(heart);
-          setTimeout(() => heart.remove(), 6000);
-        }, i * 100);
-      }
-    }
-
-    // 显示祝福弹窗
-    function showBlessing() {
-      document.querySelector('.overlay').classList.add('show');
-      document.querySelector('.blessing-popup').classList.add('show');
-      createHearts();
-      startFireworks();
-    }
-
-    function hideBlessing() {
-      document.querySelector('.overlay').classList.remove('show');
-      document.querySelector('.blessing-popup').classList.remove('show');
-    }
-
-    // 音乐控制：使用 Web Audio 合成《生日快乐》旋律，无需外部音频文件
-    const musicBtn = document.querySelector('.music-player');
-    let audioCtx = null;
-    let isPlaying = false;
-    let melodyTimer = null;
-    const MELODY = [
-      [392.00, 0.75], [392.00, 0.75], [440.00, 1.5], [392.00, 1.5], [523.25, 1.5], [493.88, 3],
-      [392.00, 0.75], [392.00, 0.75], [440.00, 1.5], [392.00, 1.5], [587.33, 1.5], [523.25, 3],
-      [392.00, 0.75], [392.00, 0.75], [783.99, 1.5], [659.25, 1.5], [523.25, 1.5], [493.88, 1.5], [440.00, 3],
-      [698.46, 0.75], [698.46, 0.75], [659.25, 1.5], [523.25, 1.5], [587.33, 1.5], [523.25, 3]
-    ];
-    let melodyIndex = 0;
-    function playNextNote() {
-      if (!isPlaying || !audioCtx) return;
-      const [freq, beats] = MELODY[melodyIndex % MELODY.length];
-      melodyIndex++;
-      const now = audioCtx.currentTime;
-      const dur = beats * 0.42;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.16, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.92);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur);
-      melodyTimer = setTimeout(playNextNote, dur * 1000);
-    }
-    function toggleMusic() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = new AudioContextClass();
-      }
-      isPlaying = !isPlaying;
-      musicBtn.classList.toggle('playing', isPlaying);
-      musicBtn.title = isPlaying ? '暂停生日音乐' : '播放生日音乐';
-      if (isPlaying) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        playNextNote();
-      } else {
-        clearTimeout(melodyTimer);
-        melodyIndex = 0;
-      }
-    }
-
-    // 窗口大小调整
-    window.addEventListener('resize', resizeCanvas);
-
-    // 页面加载完成
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        createHearts();
-        startFireworks();
-      }, 1000);
+    <script>
+    $(function(){
+        $.fn.snow({ 
+            minSize: 5,//雪花的最小尺寸
+            maxSize: 50,//雪花的最大尺寸
+            newOn: 150//雪花出现的频率 这个数值越小雪花越多
+        });
     });
 
-    // 点击照片查看大图（灯箱预览）
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-    const PHOTO_DESCRIPTIONS = [
-      '💕 温馨的全家福\n这是我们最珍贵的回忆',
-      '🌸 樱花雨中的美好时光\n那天的笑容依然记得',
-      '🎈 公园里的快乐时光\n和宝贝一起的每一刻都是幸福',
-      '🦒 动物园的幸福瞬间\n永远记得你这天真的笑容'
-    ];
-    function closeLightbox() {
-      lightbox.classList.remove('show');
+    function playMusic(obj) {
+        var player = $("#player")[0]; /*jquery对象转换成js对象*/
+        if (player.paused){ /*如果已经暂停*/
+            var p = player.play(); /*播放*/
+            if (p && p.then) {
+                p.then(function(){
+                    $(obj).addClass('musicRotate');
+                    $(obj).attr('src','musicP.png');
+                }).catch(function(){
+                    $(obj).removeClass('musicRotate');
+                    $(obj).attr('src','musicS.png');
+                });
+            } else {
+                $(obj).addClass('musicRotate');
+                $(obj).attr('src','musicP.png');
+            }
+        }else {
+            player.pause();/*暂停*/
+            $(obj).removeClass('musicRotate');
+            $(obj).attr('src','musicS.png')
+        }
     }
-    document.querySelectorAll('.photo-item').forEach((item, index) => {
-      item.addEventListener('click', () => {
-        const img = item.querySelector('img');
-        if (!img || !img.src) return;
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = PHOTO_DESCRIPTIONS[index];
-        lightbox.classList.add('show');
-      });
+    // 浏览器拦截自动播放时同步图标，并在首次交互时恢复播放
+    $(function(){
+        var player = $("#player")[0], icon = $(".music");
+        if (player && player.paused) {
+            icon.removeClass('musicRotate').attr('src','musicS.png');
+            $(document).one('click', function(e){
+                if (!$(e.target).is('.music')) playMusic(icon);
+            });
+        }
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
+    </script>
+    <img onClick="playMusic(this)" class="music musicRotate" src="musicP.png">
+    <div id="mainDiv">
+        <div id="content">
+            <div id="code">
+                <span class="comments">/**</span><br />
+                <span class="space"/><span class="comments">* 亲爱的李黎黎同学：</span><br />
+                <span class="space"/><span class="comments">* 你好鸭~ </span><br />
+                <span class="space"/><span class="comments">* 今天是2022年5月20日</span><br />
+                <span class="space"/><span class="comments">* 这是我们认识的第189天</span><br />
+                <span class="space"/><span class="comments">* 希望这在个特殊的日子里，留下一些属于我们的爱情回忆。</span><br />
+                <span class="space"/><span class="comments">*/</span><br />
+                Girl u = <span class="keyword">new</span> Girl(<span class="string">"李晗黎"</span>);<br/>
+                Boy i = <span class="keyword">new</span> Boy(<span class="string">"何川"</span>);<br />
+                <span class="comments">// 2021年10月11日是我们第一次相遇!</span><br />
+                <span class="comments">// 永远忘不了那个漂亮又古灵精怪的小孟庭苇^-^</span><br />
+                <span class="comments">// 还记得我们紧挨着肩走过了长长的马路</span><br />
+                <span class="comments">// 坐在小区楼下的椅子聊着光怪陆离的经历相视而笑~</span><br />
+                <span class="comments">// 那天晚上，梦中一直浮现出你可爱的样子^-^ </span><br />
+                非常高兴遇见你！<br />
+                <span class="placeholder">初次见面 = 喜欢你</span><br />
+                <span class="comments">// 心有灵犀的我们进展很顺利，每天早晚的问候变成了每天的习惯~</span><br />
+                <span class="comments">// 我们一起逛街吃饭，打卡每一个想要去到的角落 </span><br />
+                <span class="comments">// 初次吻你的瞬间，我感受到自己剧烈的心跳 </span><br />
+                <span class="comments">// 我明白，我已经深深爱上了你！ </span><br />
+                感谢你突然走进了我的生活，让我感受到其实老天对我还不错！<br />
+                <span class="placeholder">再次见面 = 爱上你</span><br />
+                <span class="comments">// 生活不总是一帆风顺的，酸甜苦辣总是常态！</span><br />
+                <span class="comments">// 当你的生活遭遇突如其来的变故，看着你哭的眼泪已干的样子</span><br />
+                <span class="comments">// 真的很心疼，多么想能替你分担心中的烦恼和忧愁</span><br />
+                <span class="comments">// 那么以后的日子就由我陪你一起走过吧！ </span><br />
+                一辈子很长,我想照顾你 <br />
+                <span class="placeholder">一辈子 = 彼此依靠</span><br />
+                <span class="comments">// 在一起的日子里 </span><br />
+                <span class="comments">// 尽管我们分隔两地不能经常相见，但还是在一起有过很多美好的点点滴滴 </span><br />
+                <span class="comments">// 武汉的大学美食街，成都的街头小吃巷，都留下了我们甜蜜的身影 </span><br />
+                <span class="comments">// 我永远忘不了 </span><br />
+                <span class="comments">// 你一边掉小珍珠一边哭着说“好饿,就想吃点好吃的"时的可爱模样^-^ </span><br />
+                <span class="comments">// 我知道我不是一个很会甜言蜜语，会随时表达爱意的人 </span><br />
+                <span class="comments">// 生活中也有很多做的不到位的地方 </span><br />
+                <span class="comments">// 非常感谢你一直以来的理解和包容 </span><br />
+                <span class="comments">// 对这样一个一无是处的我还能一直爱的不离不弃！ </span><br />
+                只有在你的微笑里，我才能感觉到呼吸<br />
+                <span class="placeholder">黎黎 = i love u</span><br />
+                希望<span class="keyword"> 我们的爱 </span>像右边的<span class="keyword"> 计时器 </span>一样<span class="keyword"> 永不停歇的走下去，直到地老天荒！ </span><br />
+                <span class="keyword">我会</span> 一直  <span class="keyword">爱你</span>;<br />
+                <span class="placeholder"></span><span class="comments">// 在这个恋爱的特殊日子里，我有一个重要的事情想征求你的意见</span><br />
+                <span class="placeholder"></span><span class="comments">// 你可以在任何时候决定~</span><br />
+                <span class="placeholder"></span>你...........<span class="keyword">愿意陪我共度余生吗？ </span><br /><br />
+                <a href="fire.html">准备好了吗？点击我吧</a><br />
+            </div>
+            <div id="loveHeart">
+                <canvas id="garden"></canvas>
+                <div id="words">
+                    <div id="messages">
+                                黎黎，我们已经相爱了：
+                        <div id="elapseClock"></div>
+                    </div>
+                    <div id="loveu">
+                        <div class="signature">--何川</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var offsetX = $("#loveHeart").width() / 2;
+        var offsetY = $("#loveHeart").height() / 2 - 55;
+        var together = new Date();
+        together.setFullYear(2021, 10, 11);
+        together.setHours(18);
+        together.setMinutes(24);
+        together.setSeconds(0);
+        together.setMilliseconds(0);
+        
+        if (!document.createElement('canvas').getContext) {
+            var msg = document.createElement("div");
+            msg.id = "errorMsg";
+            msg.innerHTML = "Your browser doesn't support HTML5!<br/>Recommend use Chrome 14+/IE 9+/Firefox 7+/Safari 4+"; 
+            document.body.appendChild(msg);
+            $("#code").css("display", "none")
+            $("#copyright").css("position", "absolute");
+            $("#copyright").css("bottom", "10px");
+            document.execCommand("stop");
+        } else {
+            setTimeout(function () {
+                startHeartAnimation();
+            }, 5000);
+
+            timeElapse(together);
+            setInterval(function () {
+                timeElapse(together);
+            }, 500);
+
+            adjustCodePosition();
+            $("#code").typewriter();
+        }
+    </script>
+    <audio autoplay loop id="player"><source src="jiaoluo.mp3"/></audio>
 </body>
 </html>
